@@ -2,7 +2,7 @@
     "serverInfo": {
         "name": "Arbitron",
         "version": "1.4.0",
-        "description": "Funding rates, cross-venue spreads and listings for crypto perpetual futures, the signed-in trader's own cards, trades, PnL and balances, and the Arbitron knowledge base. Read-only.",
+        "description": "Funding rates, cross-venue spreads and listings for crypto perpetual futures, the signed-in trader's own cards, trades, PnL and balances, and the Arbitron knowledge base. Places no trades.",
         "websiteUrl": "https://arbitron.app/developers"
     },
     "transport": {

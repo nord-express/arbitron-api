@@ -1881,7 +1881,8 @@
                                             "price_band_pct_a": 1.0,
                                             "price_band_pct_b": 0.5,
                                             "exit_on_loss_from_peak": true,
-                                            "session_drawdown_usd": 4.8
+                                            "session_drawdown_usd": 4.8,
+                                            "position_stop_pct": 0
                                         },
                                         "session": {
                                             "fees_usd": 3.1,
@@ -3040,6 +3041,11 @@
                             "number"
                         ],
                         "format": "double"
+                    },
+                    "position_stop_pct": {
+                        "type": "number",
+                        "format": "double",
+                        "default": 0
                     }
                 }
             },
