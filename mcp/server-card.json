@@ -45,7 +45,7 @@
         {
             "name": "arbitron_get_spread_backtest",
             "title": "Backtested cross-venue spreads",
-            "description": "Backtested spreads from the public scanner: for each venue pair and symbol, how the spread behaved over the scan window when priced against real order-book depth for an order of size_usd. est_profit_pct is the estimated profit per round trip after fees (percent), cycles counts how often the spread opened and closed, confidence is 0 to 100, and strategy_url opens a new strategy on that pair in the Arbitron terminal with the coin and both venues filled in (the trader sets the thresholds and size there; arbitron_get_strategy_link fills the thresholds in too). Filter by coin, venues, profit bounds, cycles, confidence, volume on both legs or how recently the last cycle closed. A backtest, not the live print: use arbitron_get_spreads for the spread right now. Demo accounts never see the five best rows of any venue, whatever the filter (withheld_top says how many the snapshot holds back), and read at most 100 rows deep."
+            "description": "Backtested spreads from the scanner: for each venue pair and symbol, how the spread behaved over the scan window when priced against real order-book depth for an order of size_usd. est_profit_pct is the estimated profit per round trip after fees (percent), cycles counts how often the spread opened and closed, confidence is 0 to 100, and strategy_url opens a new strategy on that pair in the Arbitron terminal with the coin and both venues filled in (the trader sets the thresholds and size there; arbitron_get_strategy_link fills the thresholds in too). Filter by coin, venues, profit bounds, cycles, confidence, volume on both legs or how recently the last cycle closed. A backtest, not the live print: use arbitron_get_spreads for the spread right now. On a plan that includes the scanner the rows are the terminal scanner's own: every pair it lists on the venues the plan trades, thin books and new-listing anomalies included (max_profit_pct drops those), at the latency_ms asked for. Other plans read the public scanner's ranking (at least 3 cycles, profit above 0 and up to 10%, 1M USDT of 24h volume on both legs, no delay). Demo accounts never see the five best rows of any venue, whatever the filter (withheld_top says how many the snapshot holds back), and read at most 100 rows deep."
         },
         {
             "name": "arbitron_get_strategy_link",
@@ -110,7 +110,7 @@
         {
             "name": "arbitron_get_my_exchange_accounts",
             "title": "My connected exchange accounts",
-            "description": "The exchange accounts connected to Arbitron: exchange, the label given to the account, whether it is active and the default for its exchange, the taker fee in percent, default leverage, order pricing and minimum position lifetime. API keys and secrets are never included."
+            "description": "The exchange accounts connected to Arbitron: exchange, the label given to the account, whether it is active and the default for its exchange, the taker fee in percent Arbitron prices the account at (measured from its own fills once it has enough of them), default leverage, order pricing and minimum position lifetime. API keys and secrets are never included."
         },
         {
             "name": "arbitron_get_my_leaderboard",
@@ -121,6 +121,21 @@
             "name": "arbitron_get_my_subscription",
             "title": "My plan and payments",
             "description": "The account's Arbitron plan (Free, Preview, Scanner, Trader, Insider or Prime), its status, expiry and days remaining, and the last 20 payments with status, kind, price in USD, the amount paid, the currency and any discount."
+        },
+        {
+            "name": "arbitron_get_my_referrals",
+            "title": "My referral or partner program",
+            "description": "The trader's referral program, or partner program for an Arbitron partner (program says which): the personal referral link, the share of referrals' performance fees in percent (level 1 = direct referrals, level 2 = their referrals), how many referrals there are and how many traded in the last 7 days, this week's estimated share so far, the referral ladder while it is on, the money (earned = shares on fees the referrals have paid, paid out, awaiting payout, and projected = shares on fees billed but not yet paid, not earned), the latest signups, first payments and payouts with the link each came through, and on request one series by day. For a partner also the status and tier, every rate in force with its pending and past changes, the funnel from clicks to paying clients over a window against the window before it, each invite link with its settings, clicks, signups, activations, commission generated and earned share, and the promos a link can carry. Money is in USD; times are UTC. A commission figure is what the clients paid after any exchange rebate credited to them, and a share is cut on that commission plus the rebate, so commission times the rate can fall short of the share. Rates are percent values. Clients: arbitron_get_my_referral_clients; payouts and the weekly statement: arbitron_get_my_referral_payouts."
+        },
+        {
+            "name": "arbitron_get_my_referral_clients",
+            "title": "My referred clients",
+            "description": "Everyone who signed up through the trader's referral or partner links (level 1) and their own referrals (level 2): signup date, the invite link they came through, their stage (registered; activated = has paid or traded; trading = traded in the last 7 days; dormant = activated but nothing for 30 days), whether the referral ladder counts them this week, the performance fees they have paid Arbitron, and the trader's share from each: earned, paid out and awaiting payout. The invite link is named for level-1 clients only. Referred clients appear by client_ref, never by name. A partner also gets the Telegram username of a level-1 client who linked the Telegram bot. Money is in USD; times are UTC. A commission figure is what the clients paid after any exchange rebate credited to them, and a share is cut on that commission plus the rebate, so commission times the rate can fall short of the share."
+        },
+        {
+            "name": "arbitron_get_my_referral_payouts",
+            "title": "My referral payouts and statement",
+            "description": "Referral and partner payouts: the payout currency and wallet (masked), the minimum payout, the totals accumulating below that minimum, in flight, paid and failed, and each payout with its kind, status, amount, period and when it was processed. Also the statement of earned shares by period: the performance fees the clients paid, the exchange rebate credited off them, the base the share is taken from, the rate applied, the share and its payout status. Money is in USD; times are UTC. A commission figure is what the clients paid after any exchange rebate credited to them, and a share is cut on that commission plus the rebate, so commission times the rate can fall short of the share."
         },
         {
             "name": "arbitron_search_docs",

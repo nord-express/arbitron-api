@@ -869,13 +869,22 @@
                     "Spreads"
                 ],
                 "summary": "Backtested cross-venue spreads",
-                "description": "The public scanner's ranked spreads, priced against real order-book depth for an order of `size_usd` over the scan window. `est_profit_pct` is per round trip after fees; `cycles` counts how often the spread opened and closed. `strategy_url` opens a new strategy on the pair in the terminal, coin and both venues filled in.\n\nA backtest, not the live print: use `/spreads` for what the spread is right now. The Demo plan withholds the five best rows of every venue (on either leg) whatever the filter. `withheld_top` is the number withheld from the whole snapshot, the same whatever the filter, and the cursor stops after 100 rows. Paid plans see every row.",
+                "description": "The public scanner's ranked spreads, priced against real order-book depth for an order of `size_usd` over the scan window. `est_profit_pct` is per round trip after fees; `cycles` counts how often the spread opened and closed. `strategy_url` opens a new strategy on the pair in the terminal, coin and both venues filled in.\n\nA backtest, not the live print: use `/spreads` for what the spread is right now. The Demo plan withholds the five best rows of every venue (on either leg) whatever the filter. `withheld_top` is the number withheld from the whole snapshot, the same whatever the filter, and the cursor stops after 100 rows. Paid plans see every row.\n\nOn a plan that includes the scanner, the rows are the terminal scanner's own: every pair it lists on the venues the plan trades, thin books and new-listing anomalies included (`max_profit_pct` drops those), at the `latency_ms` asked for. Other plans read the public scanner's ranking: at least 3 cycles, profit above 0 and up to 10%, 1M USDT of 24h volume on both legs, no delay.",
                 "operationId": "listSpreadBacktest",
                 "parameters": [
                     {
                         "name": "size_usd",
                         "in": "query",
                         "description": "Order size the depth is priced at: `25`, `100` or `500`. Default `100`.",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "latency_ms",
+                        "in": "query",
+                        "description": "Execution delay the backtest simulates: `0` (default), or `500`, `1000`, `2000` on a plan that includes the scanner.",
                         "schema": {
                             "type": "integer",
                             "format": "int32"
@@ -2417,7 +2426,8 @@
                                             "taker_fee_pct": 0.05,
                                             "default_leverage": 3,
                                             "order_pricing": "market",
-                                            "connected_at": "2026-07-26T12:00:04Z"
+                                            "connected_at": "2026-07-26T12:00:04Z",
+                                            "address": "primary"
                                         }
                                     ],
                                     "meta": {
@@ -3248,7 +3258,8 @@
                     "default_leverage",
                     "order_pricing",
                     "min_position_lifetime_seconds",
-                    "connected_at"
+                    "connected_at",
+                    "address"
                 ],
                 "type": "object",
                 "properties": {
@@ -3288,6 +3299,9 @@
                     "connected_at": {
                         "type": "string",
                         "format": "date-time"
+                    },
+                    "address": {
+                        "type": "string"
                     }
                 }
             },
